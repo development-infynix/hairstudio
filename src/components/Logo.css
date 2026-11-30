@@ -1,0 +1,11 @@
+.logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  /* Add a white filter or brightness if the logo is dark on dark background.
+     Since the logo uploaded has a white background, we might need a transparent version, 
+     or we can add a white background to the image container. */
+  background: white;
+  padding: 5px;
+  border-radius: 4px;
+}

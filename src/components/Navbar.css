@@ -1,0 +1,329 @@
+.navbar {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  transition: background 0.4s ease, box-shadow 0.4s ease, border 0.4s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.nav-visible {
+  transform: translateY(0);
+}
+
+.navbar.nav-hidden {
+  transform: translateY(-100%);
+}
+
+.navbar.scrolled {
+  background: #ffffff; 
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar.transparent {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: none;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 5%;
+}
+
+.navbar-left, .navbar-right {
+  flex: 1;
+  display: flex;
+}
+
+.navbar-left {
+  justify-content: flex-start;
+}
+
+.navbar-right {
+  justify-content: flex-end;
+}
+
+.navbar-center {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.logo-img {
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.4s ease, filter 0.4s ease, height 0.4s ease;
+}
+
+.transparent .logo-img {
+  height: 80px;
+}
+
+.scrolled .logo-img {
+  height: 95px;
+  margin-top: 10px;
+}
+
+.logo-light {
+  transform: scale(1); /* Layer.png specific size */
+}
+
+.logo-dark {
+  transform: scale(1.6); /* logo.png specific size */
+}
+
+/* Header Button */
+.btn-header {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--color-bg-dark);
+  color: var(--color-bg-dark);
+  background: transparent;
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.btn-header:hover {
+  background: var(--color-bg-dark);
+  color: #fff;
+}
+
+.navbar.transparent .btn-header {
+  border-color: white;
+  color: white;
+}
+
+.navbar.transparent .btn-header:hover {
+  background: white;
+  color: var(--color-bg-dark);
+}
+
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end; /* Align lines to the right */
+  gap: 6px;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+.nav-hamburger:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.hamburger-line {
+  height: 2px;
+  background-color: var(--color-bg-dark);
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease;
+}
+
+.navbar.transparent .hamburger-line {
+  background-color: white;
+}
+
+/* Asymmetric luxury lines */
+.hamburger-line:nth-child(1) { width: 20px; }
+.hamburger-line:nth-child(2) { width: 32px; }
+.hamburger-line:nth-child(3) { width: 14px; }
+
+/* Expand on hover */
+.nav-hamburger:hover .hamburger-line {
+  width: 32px;
+}
+
+.nav-hamburger.open .hamburger-line {
+  width: 32px;
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Slide-in Half Screen Overlay */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 80vw;
+  min-width: 320px;
+  max-width: 800px;
+  height: 100vh;
+  background: rgba(14, 14, 14, 0.98); 
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: left 0.5s cubic-bezier(0.77, 0.2, 0.05, 1), opacity 0.5s ease, visibility 0.5s;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.nav-overlay.open {
+  left: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-overlay-inner {
+  width: 100%;
+  padding: 4rem 5% 2rem 5%; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.overlay-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.overlay-link {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.4s ease, opacity 0.4s ease, color 0.3s ease;
+}
+
+.link-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.overlay-link-num {
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.overlay-link-arrow {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+
+.overlay-link:hover .overlay-link-text {
+  color: var(--color-accent);
+}
+
+.overlay-link:hover .overlay-link-arrow {
+  color: var(--color-accent);
+  transform: translateX(5px);
+}
+
+.overlay-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.overlay-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.overlay-socials a {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.5rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-socials a:hover {
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.nav-overlay.open .overlay-link,
+.nav-overlay.open .overlay-footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Animations */
+.nav-overlay.open .stagger-1 { transition-delay: 0.1s; }
+.nav-overlay.open .stagger-2 { transition-delay: 0.15s; }
+.nav-overlay.open .stagger-3 { transition-delay: 0.2s; }
+.nav-overlay.open .stagger-4 { transition-delay: 0.25s; }
+.nav-overlay.open .stagger-5 { transition-delay: 0.3s; }
+.nav-overlay.open .stagger-6 { transition-delay: 0.4s; }
+
+/* Menu open state transitions */
+.nav-hamburger.open .hamburger-line {
+  background-color: white; /* must be white to be visible over the dark overlay */
+}
+
+@media screen and (max-width: 768px) {
+  .btn-header {
+    display: none; /* Hide 'Book Appointment' button on small screens to save space */
+  }
+  
+  .transparent .logo-img {
+    height: 70px; /* slightly smaller on mobile */
+  }
+  
+  .scrolled .logo-img {
+    height: 85px;
+    margin-top: 0;
+  }
+}

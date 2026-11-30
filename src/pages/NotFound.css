@@ -1,0 +1,44 @@
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9rem 1.5rem 5rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(196, 154, 108, 0.1), transparent 60%),
+    var(--color-bg-dark);
+}
+
+.not-found-content {
+  max-width: 620px;
+}
+
+.not-found-code {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-secondary);
+  font-size: clamp(7rem, 22vw, 13rem);
+  line-height: 0.9;
+  opacity: 0.75;
+}
+
+.not-found-eyebrow {
+  margin-top: 1.5rem;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.not-found h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.not-found-message {
+  margin: 0 auto 2rem;
+  color: var(--color-text-muted-light);
+  font-size: 1.05rem;
+}

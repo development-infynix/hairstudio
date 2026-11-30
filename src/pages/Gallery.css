@@ -1,0 +1,83 @@
+/* Gallery Page Styles */
+
+.gallery-header {
+  background-image: url('/gallery-hero.jpg');
+}
+
+.masonry-grid {
+  column-count: 3;
+  column-gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.masonry-item img {
+  width: 100%;
+  border-radius: var(--border-radius);
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.masonry-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.1) 40%, rgba(10,10,10,0) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: background 0.5s ease;
+}
+
+.view-text {
+  color: white;
+  font-family: var(--font-secondary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.masonry-item:hover img {
+  transform: scale(1.05);
+}
+
+.masonry-item:hover .masonry-overlay {
+  background: linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.8) 50%, rgba(10,10,10,0.6) 100%);
+}
+
+.masonry-item:hover .view-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 960px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .masonry-grid {
+    column-count: 1;
+  }
+}
+
+.gallery-cta-banner {
+  background-image: url('/salon-products.jpg') !important;
+  margin-top: 4rem;
+}
+

@@ -1,0 +1,302 @@
+/* Services Page Styles */
+
+.services-header {
+  background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1920');
+}
+
+.services-intro {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-intro-section {
+  padding-bottom: 0;
+}
+
+/* Menu Section */
+.menu-section {
+  background-color: var(--color-bg);
+}
+
+.menu-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.services-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+.menu-image-card {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+  overflow: visible;
+}
+
+.menu-image-card.reverse {
+  flex-direction: row-reverse;
+}
+
+.menu-image-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.menu-image {
+  flex: 0 0 65%;
+  height: 450px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.menu-image-card:hover .menu-image img {
+  transform: scale(1.05);
+}
+
+.menu-content-wrap {
+  flex: 0 0 45%;
+  margin-left: -10%;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: var(--border-radius);
+  padding: 4rem 3rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.menu-image-card.reverse .menu-content-wrap {
+  margin-left: 0;
+  margin-right: -10%;
+}
+
+.menu-image-card:hover .menu-content-wrap {
+  transform: translateY(-5px);
+  border-color: rgba(255, 215, 0, 0.35);
+}
+
+.menu-number {
+  position: absolute;
+  top: -1.5rem;
+  right: 2rem;
+  font-family: var(--font-secondary);
+  font-size: 6rem;
+  background: linear-gradient(135deg, var(--color-accent) 0%, #ffdf00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.15;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.menu-image-card.reverse .menu-number {
+  left: 2rem;
+  right: auto;
+}
+
+.menu-content-wrap h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: white;
+}
+
+.menu-content-wrap h3 span {
+  font-size: 1rem;
+  font-family: var(--font-primary);
+  background: linear-gradient(to right, var(--color-accent), #f3e5ab);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.menu-content-wrap p {
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.menu-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+  align-self: flex-start;
+}
+
+.menu-link .arrow {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.menu-link:hover .arrow {
+  transform: translateX(5px);
+  color: #fff;
+}
+
+/* Salon Section */
+.salon-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.salon-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.salon-image-card {
+  position: relative;
+  height: 400px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.salon-image-card .card-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s ease;
+}
+
+.salon-image-card .card-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 100%);
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+.salon-image-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.salon-image-card:hover .card-bg {
+  transform: scale(1.1);
+}
+
+.salon-image-card:hover .card-overlay {
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 100%);
+}
+
+.salon-image-card .card-content {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transform: translateY(35%);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.salon-image-card:hover .card-content {
+  transform: translateY(0);
+}
+
+.salon-image-card h4 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.salon-image-card p {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+
+.salon-image-card:hover p {
+  opacity: 1;
+}
+
+@media screen and (max-width: 992px) {
+  .menu-image-card,
+  .menu-image-card.reverse {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .menu-image {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 300px;
+    z-index: 1;
+  }
+  
+  .menu-content-wrap {
+    flex: 0 0 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: -3rem;
+    z-index: 2;
+    padding: 3rem 2rem;
+  }
+  
+  .menu-number {
+    top: -2.5rem;
+    right: 1.5rem;
+    left: auto !important;
+    font-size: 4rem;
+  }
+
+  .salon-image-card .card-content {
+    transform: translateY(0);
+  }
+  
+  .salon-image-card p {
+    opacity: 1;
+  }
+}
+
+
+
