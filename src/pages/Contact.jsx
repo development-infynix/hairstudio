@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Contact.css';
+import { salons, email, whatsappUrl } from '../data/salons';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,23 @@ const Contact = () => {
   ];
 
   const pageRef = useRef(null);
+
+  // The salons take bookings on WhatsApp: open a chat with the chosen salon,
+  // pre-filled with the booking details, instead of discarding the form.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const salon = salons.find((s) => s.slug === data.get('branch')) || salons[0];
+    const lines = [
+      `Hi ${salon.name}, I would like to book an appointment.`,
+      `Name: ${data.get('name')}`,
+      `Phone: ${data.get('phone')}`,
+      `Service: ${data.get('service')}`,
+      `Date: ${data.get('date')} at ${data.get('time')}`,
+    ];
+    if (data.get('notes')) lines.push(`Notes: ${data.get('notes')}`);
+    window.open(whatsappUrl(salon, lines.join('\n')), '_blank', 'noopener');
+  };
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -97,43 +115,40 @@ const Contact = () => {
             </p>
             
             <div className="info-blocks">
+              {salons.map((salon) => (
+                <div className="info-block" key={salon.slug}>
+                  <h4><a href={`/${salon.slug}/`}>{salon.town}</a></h4>
+                  <p>{salon.street}, {salon.locality}, Kerala {salon.postalCode}</p>
+                  <p>{salon.hours}</p>
+                  <p><a href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a></p>
+                </div>
+              ))}
               <div className="info-block">
-                <h4>Thrissur</h4>
-                <p>Ambakkadon road, Keerankulangara,</p>
-                <p>Thrissur, Kerala 680005</p>
-              </div>
-              <div className="info-block">
-                <h4>Opening Hours</h4>
-                <p>Sun-Sat: 10AM-8PM</p>
-              </div>
-              <div className="info-block">
-                <h4>Contact</h4>
-                <p>Phone: 085899 71111</p>
-                <p>Email: hairstudiotcr@gmail.com</p>
+                <h4>Email</h4>
+                <p><a href={`mailto:${email}`}>{email}</a></p>
               </div>
             </div>
           </div>
           
           {/* Form Column */}
           <div className="contact-form-wrapper">
-            <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <input type="text" placeholder="Name *" required />
+                <input type="text" name="name" placeholder="Name *" aria-label="Name" required />
               </div>
               <div className="form-group">
-                <input type="tel" placeholder="Phone Number *" required />
+                <input type="tel" name="phone" placeholder="Phone Number *" aria-label="Phone number" required />
               </div>
               <div className="form-group">
-                <select required defaultValue="">
+                <select name="branch" aria-label="Branch" required defaultValue="">
                   <option value="" disabled>Select Branch *</option>
-                  <option value="Thrissur">Thrissur</option>
-                  <option value="Edappal">Edappal</option>
-                  <option value="Pattambi">Pattambi</option>
-                  <option value="Kakkattil">Kakkattil</option>
+                  {salons.map((salon) => (
+                    <option key={salon.slug} value={salon.slug}>{salon.town}</option>
+                  ))}
                 </select>
               </div>
               <div className="form-group">
-                <select required defaultValue="">
+                <select name="service" aria-label="Service" required defaultValue="">
                   <option value="" disabled>Choose Service *</option>
                   {services.map((service, idx) => (
                     <option key={idx} value={service}>{service}</option>
@@ -142,10 +157,10 @@ const Contact = () => {
               </div>
               <div className="form-row">
                 <div className="form-group half-width">
-                  <input type="date" placeholder="Date *" required />
+                  <input type="date" name="date" aria-label="Date" required />
                 </div>
                 <div className="form-group half-width">
-                  <select required defaultValue="">
+                  <select name="time" aria-label="Time" required defaultValue="">
                     <option value="" disabled>Time *</option>
                     {times.map((time, idx) => (
                       <option key={idx} value={time}>{time}</option>
@@ -154,9 +169,9 @@ const Contact = () => {
                 </div>
               </div>
               <div className="form-group">
-                <textarea placeholder="Notes (Optional)" rows="4"></textarea>
+                <textarea name="notes" placeholder="Notes (Optional)" aria-label="Notes" rows="4"></textarea>
               </div>
-              <button type="submit" className="btn btn-primary form-submit">Book Appointment</button>
+              <button type="submit" className="btn btn-primary form-submit">Book on WhatsApp</button>
             </form>
           </div>
 
@@ -173,7 +188,7 @@ const Contact = () => {
           </p>
           <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
             <Link to="/services" className="btn btn-primary">Our Services</Link>
-            <Link to="/contact" className="btn" style={{color: 'white', borderColor: 'white'}}>Special Offers</Link>
+            <a href="/salons/" className="btn" style={{color: 'white', borderColor: 'white'}}>Find a Salon</a>
           </div>
         </div>
       </section>

@@ -1,4 +1,41 @@
 {
+  "redirects": [
+    {
+      "source": "/thrissur",
+      "destination": "/thrissur/",
+      "permanent": true
+    },
+    {
+      "source": "/edappal",
+      "destination": "/edappal/",
+      "permanent": true
+    },
+    {
+      "source": "/pattambi",
+      "destination": "/pattambi/",
+      "permanent": true
+    },
+    {
+      "source": "/perumpilavu",
+      "destination": "/perumpilavu/",
+      "permanent": true
+    },
+    {
+      "source": "/kakkattil",
+      "destination": "/kakkattil/",
+      "permanent": true
+    },
+    {
+      "source": "/salons",
+      "destination": "/salons/",
+      "permanent": true
+    },
+    {
+      "source": "/falcon-mall",
+      "destination": "/perumpilavu/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

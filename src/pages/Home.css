@@ -763,3 +763,15 @@
       bottom: -10px;
     }
   }
+
+/* Salon finder */
+.salon-finder { background: var(--color-bg-light); color: var(--color-text-dark); padding: 5rem 5%; }
+.salon-finder-head { text-align: center; margin-bottom: 2.5rem; }
+.salon-finder-head h2 { color: var(--color-text-dark); }
+.salon-finder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+.salon-finder-card { display: flex; flex-direction: column; gap: 0.35rem; background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 1.5rem; text-decoration: none; color: var(--color-text-dark); transition: var(--transition); }
+.salon-finder-card:hover { border-color: var(--color-accent); transform: translateY(-3px); }
+.salon-finder-card h3 { font-family: var(--font-secondary); font-size: 1.4rem; margin: 0 0 0.25rem; color: var(--color-text-dark); }
+.salon-finder-card p { margin: 0; font-size: 0.9rem; color: var(--color-text-muted-dark); text-transform: none; letter-spacing: 0; }
+.salon-finder-rating { font-size: 0.85rem; color: #8a6436; margin-top: 0.4rem; }
+.salon-finder-link { margin-top: auto; padding-top: 0.75rem; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; }

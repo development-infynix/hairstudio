@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './About.css';
 import service2Img from '../assets/service-2.jpg';
-import heroImg from '../assets/hero.png';
+import heroImg from '../assets/hero.webp';
 import service1Img from '../assets/service-1.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
