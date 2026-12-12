@@ -10,6 +10,31 @@ import {
   salons, siteUrl, email, instagram, youtube,
   salonUrl, mapsUrl, whatsappUrl, salonSchema, organizationSchema,
 } from '../src/data/salons.js';
+import { dirUrl, statusTag, STATUS_JS, KIT_CSS, gettingHere, bookLink } from './landing-kit.mjs';
+
+// Road distance (km) and typical drive time (min) from Google Maps, checked 2026-12-12.
+const ROUTES = {
+  thrissur: [['Swaraj Round', 'Swaraj Round, Thrissur', 1.3, 2], ['Sakthan Thampuran bus stand', 'Sakthan Thampuran Private Bus Stand, Thrissur', 1.5, 3], ['Thrissur railway station', 'Thrissur Railway Station', 2.6, 8], ['Punkunnam', 'Punkunnam, Thrissur', 3.5, 6], ['Ayyanthole', 'Ayyanthole, Thrissur', 4.9, 10]],
+  edappal: [['Vattamkulam', 'Vattamkulam, Kerala', 1.8, 3], ['Changaramkulam', 'Changaramkulam, Kerala', 6.3, 10], ['Kuttippuram', 'Kuttippuram, Kerala', 9.1, 13], ['Ponnani', 'Ponnani, Kerala', 10.3, 17], ['Thavanur', 'Thavanur, Kerala', 13.3, 18]],
+  pattambi: [['Pattambi railway station', 'Pattambi Railway Station', 1.7, 4], ['Ongallur', 'Ongallur, Kerala', 2.6, 5], ['Koppam', 'Koppam, Kerala', 8.3, 13], ['Thrithala', 'Thrithala, Kerala', 9.2, 15], ['Shoranur', 'Shoranur, Kerala', 12.4, 18]],
+  perumpilavu: [['Kadavallur', 'Kadavallur, Kerala', 4.6, 6], ['Kunnamkulam', 'Kunnamkulam, Kerala', 6.1, 8], ['Chalissery', 'Chalissery, Kerala', 6.3, 10], ['Guruvayur', 'Guruvayur, Kerala', 14.9, 22]],
+  kakkattil: [['Nadapuram', 'Nadapuram, Kerala', 6.2, 12], ['Kuttiady', 'Kuttiady, Kerala', 7.2, 10], ['Purameri', 'Purameri, Kerala', 8.7, 16], ['Vatakara', 'Vatakara, Kerala', 21.1, 37]],
+};
+const ARRIVE = {
+  thrissur: 'On Ambakkadan Road in Keerankulangara, about 1.3 km (2 minutes) from Swaraj Round.',
+  edappal: 'Inside Forum Center on Pattambi Road, Edappal.',
+  pattambi: 'Inside Garuda Mall in Pattambi town, about 1.7 km from Pattambi railway station.',
+  perumpilavu: 'On the 2nd floor of Falcon Mall on SH 69, near the Perumpilavu bus stand. Falcon Mall parking is available.',
+  kakkattil: 'On the 1st floor of K Mall, Kakkattil.',
+};
+// Names Google Maps resolves to each Business Profile (tested 2026-12-12).
+const DEST = {
+  thrissur: 'Hair Studio Deluxe Thrissur, Ambakkadan Road, Keerankulangara, Thrissur',
+  edappal: 'Hair Studio De Luxe Edappal, Pattambi Road, Edappal',
+  pattambi: 'Hair Studio De Luxe, Garuda Mall, Pattambi',
+  perumpilavu: 'Hair Studio De Luxe, Falcon Mall, Perumpilavu',
+  kakkattil: 'Hair Studio De Luxe, K Mall, Kakkattil',
+};
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HERO = '/img/salon-hero.webp';
@@ -78,6 +103,7 @@ footer{text-align:center;padding:36px 24px 92px;font-size:.86rem;color:var(--mut
 footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
 .sticky{position:fixed;left:0;right:0;bottom:0;display:none;z-index:5;box-shadow:0 -4px 18px rgba(0,0,0,.2)}
 .sticky a{flex:1;text-align:center;padding:15px 8px;font-weight:600;text-decoration:none;font-size:.9rem}
+${KIT_CSS}
 @media(max-width:760px){.split,.facts{grid-template-columns:1fr}.section{padding:56px 20px}.top nav{display:none}.sticky{display:flex}.hero{min-height:62vh}}
 `;
 
@@ -135,8 +161,9 @@ function salonPage(s) {
   const wa = whatsappUrl(s);
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`${s.name}, ${s.street}, ${s.locality} ${s.postalCode}`)}&output=embed`;
   const others = salons.filter((o) => o.slug !== s.slug);
+  const go = dirUrl(DEST[s.slug]);
   const faq = [
-    [`Where is Hair Studio De Luxe ${s.town}?`, `${s.street}, ${s.locality}, Kerala ${s.postalCode} (${s.district} district). Tap "Directions" for turn-by-turn navigation in Google Maps.`],
+    [`Where is Hair Studio De Luxe ${s.town}?`, `${s.street}, ${s.locality}, Kerala ${s.postalCode} (${s.district} district). ${ARRIVE[s.slug]} Tap "Directions" for turn-by-turn navigation in Google Maps.`],
     ['What are the opening hours?', `We are open ${s.hours}.`],
     ['How do I book an appointment?', `Call or WhatsApp ${s.phoneDisplay}. Walk-ins are welcome when a chair is free, but booking guarantees your slot, especially on weekends and before weddings and festivals.`],
     ['Is it a unisex salon?', 'Yes. We cut, colour and treat hair for men, women and children, and offer skin care, waxing, manicure, pedicure and bridal services.'],
@@ -182,11 +209,11 @@ function salonPage(s) {
     <div class="hero-inner">
       <span class="eyebrow">Hair Studio De Luxe &middot; ${esc(s.town)}, ${esc(s.district)}</span>
       <h1>Unisex hair &amp; beauty salon in ${esc(s.town)}</h1>
-      <p><span class="stars">★ ${s.rating}</span> from ${s.reviews} Google reviews &middot; ${esc(s.landmark.charAt(0).toUpperCase() + s.landmark.slice(1))} &middot; Open ${esc(s.hours)}</p>
+      <p><span class="stars">★ ${s.rating}</span> from ${s.reviews} Google reviews &middot; ${esc(s.landmark.charAt(0).toUpperCase() + s.landmark.slice(1))} &middot; Open ${esc(s.hours)} ${statusTag(s.opens, s.closes)}</p>
       <div class="btns">
         <a class="btn" href="tel:${s.phone}">Call ${esc(s.phoneDisplay)}</a>
-        <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn ghost" href="${maps}" target="_blank" rel="noopener">Directions</a>
+        <a class="btn wa" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="${go}" target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
   </section>
@@ -199,15 +226,17 @@ function salonPage(s) {
       <div class="facts" style="margin-top:28px">
         <div><strong>Address</strong>${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postalCode}</div>
         <div><strong>Phone &amp; WhatsApp</strong><a href="tel:${s.phone}">${esc(s.phoneDisplay)}</a></div>
-        <div><strong>Opening hours</strong>${esc(s.hours)}</div>
+        <div><strong>Opening hours</strong>${esc(s.hours)} ${statusTag(s.opens, s.closes)}</div>
         <div><strong>Google rating</strong>★ ${s.rating} (${s.reviews} reviews) &middot; <a href="${maps}" target="_blank" rel="noopener" data-track="none">read reviews</a></div>
       </div>
     </section>
 
+${gettingHere({ destination: DEST[s.slug], arrive: ARRIVE[s.slug], address: `${s.street}, ${s.locality}, Kerala ${s.postalCode}`, phone: s.phone, embed, mapTitle: `Map to ${s.name}`, routes: ROUTES[s.slug] })}
+
     <section class="section" style="padding-top:0">
       <h2>Services in ${esc(s.town)}</h2>
       <div class="grid">
-        ${SERVICES.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n        ')}
+        ${SERVICES.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="book" href="${bookLink(s.phone, s.name, t)}" target="_blank" rel="noopener">Book ${esc(t.toLowerCase())} &rarr;</a></div>`).join('\n        ')}
       </div>
     </section>
 
@@ -217,21 +246,8 @@ function salonPage(s) {
       <table>
         ${PRICES.map(([n, p]) => `<tr><td>${esc(n)}</td><td>from ${esc(p)}</td></tr>`).join('\n        ')}
       </table>
+      <div class="btns" style="margin-top:22px"><a class="btn wa" href="${bookLink(s.phone, s.name, 'a price check for my hair length / treatment')}" target="_blank" rel="noopener">Ask your exact price on WhatsApp</a></div>
       <p class="note">See every treatment on our <a href="/services">services page</a>.</p>
-    </section>
-
-    <section class="section split" style="padding-top:0">
-      <div>
-        <h2>How to find us</h2>
-        <p class="lead">${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postalCode}.</p>
-        <p class="lead">Clients visit us from:</p>
-        <ul class="chips">${s.nearby.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-        <div class="btns" style="margin-top:24px">
-          <a class="btn dark" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
-          <a class="btn dark" href="tel:${s.phone}">Call the salon</a>
-        </div>
-      </div>
-      <iframe class="map" title="Map to ${esc(s.name)}" src="${embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 
     <section class="section" style="padding-top:0">
@@ -252,8 +268,9 @@ ${foot(s)}
   <div class="sticky">
     <a href="tel:${s.phone}" style="background:var(--gold);color:#111">Call now</a>
     <a href="${wa}" target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
-    <a href="${maps}" target="_blank" rel="noopener" style="background:var(--bg);color:#fff">Directions</a>
+    <a href="${go}" target="_blank" rel="noopener" style="background:var(--bg);color:#fff">Directions</a>
   </div>
+<script>${STATUS_JS}</script>
 <script>${TRACK}</script>
 </body>
 </html>
