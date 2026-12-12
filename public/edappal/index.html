@@ -86,8 +86,8 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
       <p><span class="stars">★ 4.9</span> from 2,300+ Google reviews &middot; Inside Forum Center on Pattambi Road &middot; Open 10:00 AM to 10:00 PM, every day</p>
       <div class="btns">
         <a class="btn" href="tel:+919072033320">Call +91 90720 33320</a>
-        <a class="btn ghost" href="https://wa.me/919072033320?text=Hi%20Hair%20Studio%20De%20Luxe%20Edappal%2C%20I%20would%20like%20to%20book%20an%20appointment." rel="noopener">Book on WhatsApp</a>
-        <a class="btn ghost" href="https://maps.google.com/?cid=17181900756458377880" rel="noopener">Directions</a>
+        <a class="btn ghost" href="https://wa.me/919072033320?text=Hi%20Hair%20Studio%20De%20Luxe%20Edappal%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="https://maps.google.com/?cid=17181900756458377880" target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
         <div><strong>Address</strong>Forum Center, Pattambi Road, Edappal, Kerala 679576</div>
         <div><strong>Phone &amp; WhatsApp</strong><a href="tel:+919072033320">+91 90720 33320</a></div>
         <div><strong>Opening hours</strong>10:00 AM to 10:00 PM, every day</div>
-        <div><strong>Google rating</strong>★ 4.9 (2,300+ reviews) &middot; <a href="https://maps.google.com/?cid=17181900756458377880" rel="noopener">read reviews</a></div>
+        <div><strong>Google rating</strong>★ 4.9 (2,300+ reviews) &middot; <a href="https://maps.google.com/?cid=17181900756458377880" target="_blank" rel="noopener" data-track="none">read reviews</a></div>
       </div>
     </section>
 
@@ -136,7 +136,7 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
         <p class="lead">Clients visit us from:</p>
         <ul class="chips"><li>Edappal</li><li>Kuttippuram</li><li>Changaramkulam</li><li>Vattamkulam</li><li>Thavanur</li><li>Ponnani</li></ul>
         <div class="btns" style="margin-top:24px">
-          <a class="btn dark" href="https://maps.google.com/?cid=17181900756458377880" rel="noopener">Open in Google Maps</a>
+          <a class="btn dark" href="https://maps.google.com/?cid=17181900756458377880" target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="btn dark" href="tel:+919072033320">Call the salon</a>
         </div>
       </div>
@@ -175,8 +175,8 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
   </footer>
   <div class="sticky">
     <a href="tel:+919072033320" style="background:var(--gold);color:#111">Call now</a>
-    <a href="https://wa.me/919072033320?text=Hi%20Hair%20Studio%20De%20Luxe%20Edappal%2C%20I%20would%20like%20to%20book%20an%20appointment." rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
-    <a href="https://maps.google.com/?cid=17181900756458377880" rel="noopener" style="background:var(--bg);color:#fff">Directions</a>
+    <a href="https://wa.me/919072033320?text=Hi%20Hair%20Studio%20De%20Luxe%20Edappal%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
+    <a href="https://maps.google.com/?cid=17181900756458377880" target="_blank" rel="noopener" style="background:var(--bg);color:#fff">Directions</a>
   </div>
 <script>/*
  * Conversion tracking for calls, WhatsApp, directions and bookings.
@@ -238,14 +238,20 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
   }
 
   // type: call | whatsapp | directions | booking
-  window.trackLead = function (type, salon) {
+  // done (optional) runs once the hits are sent, or after 800 ms at most.
+  window.trackLead = function (type, salon, done) {
+    var finished = false;
+    function finish() { if (!finished && done) { finished = true; done(); } }
     var now = Date.now();
-    if (last[type] && now - last[type] < 1500) return; // ignore double taps
+    if (last[type] && now - last[type] < 1500) { finish(); return; } // ignore double taps
     last[type] = now;
+    if (done) setTimeout(finish, 800);
     var params = { salon: salon || 'website', page_path: location.pathname, transport_type: 'beacon' };
     window.dataLayer.push({ event: 'salon_' + type, salon: params.salon });
     gtag('event', GA4_EVENT[type], params);
-    if (ADS_ID && ADS_LABELS[type]) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type] });
+    if (ADS_ID && ADS_LABELS[type]) {
+      gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type], transport_type: 'beacon', event_callback: finish });
+    } else { setTimeout(finish, 0); }
     if (typeof window.fbq === 'function') window.fbq('track', META_EVENT[type], { content_name: params.salon });
   };
 
@@ -258,9 +264,20 @@ footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
+    if (!a || a.getAttribute('data-track') === 'none') return;
     var t = typeOf(a.getAttribute('href') || '');
-    if (t) window.trackLead(t, salonFrom(a));
+    if (!t) return;
+    // A link that replaces this page (WhatsApp/Maps in the same tab) can kill
+    // the hit before it is sent, so hold the navigation until it is out.
+    var sameTab = t !== 'call' && (a.target || '').toLowerCase() !== '_blank' &&
+      !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;
+    if (sameTab) {
+      e.preventDefault();
+      var href = a.href;
+      window.trackLead(t, salonFrom(a), function () { location.href = href; });
+    } else {
+      window.trackLead(t, salonFrom(a));
+    }
   }, true);
 })();
 </script>
