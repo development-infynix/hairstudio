@@ -57,7 +57,7 @@ const Footer = () => {
           <h4>Our Salons</h4>
           <ul>
             {salons.map((salon) => (
-              <li key={salon.slug}>
+              <li key={salon.slug} data-salon={salon.slug}>
                 <a href={`/${salon.slug}/`}>{salon.town}</a>
                 {' · '}
                 <a href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a>

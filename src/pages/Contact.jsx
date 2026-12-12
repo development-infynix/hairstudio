@@ -37,6 +37,7 @@ const Contact = () => {
       `Date: ${data.get('date')} at ${data.get('time')}`,
     ];
     if (data.get('notes')) lines.push(`Notes: ${data.get('notes')}`);
+    window.trackLead?.('booking', salon.slug);
     window.open(whatsappUrl(salon, lines.join('\n')), '_blank', 'noopener');
   };
 
@@ -116,7 +117,7 @@ const Contact = () => {
             
             <div className="info-blocks">
               {salons.map((salon) => (
-                <div className="info-block" key={salon.slug}>
+                <div className="info-block" key={salon.slug} data-salon={salon.slug}>
                   <h4><a href={`/${salon.slug}/`}>{salon.town}</a></h4>
                   <p>{salon.street}, {salon.locality}, Kerala {salon.postalCode}</p>
                   <p>{salon.hours}</p>

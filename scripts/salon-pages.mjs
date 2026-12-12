@@ -3,7 +3,7 @@
 // Run with: npm run salon-pages
 // The pages are plain HTML, so Google and Maps users get the full content
 // instantly, without waiting for the React app to render.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -13,6 +13,8 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HERO = '/img/salon-hero.webp';
+// Same tracking as the main site (calls, WhatsApp, directions); edit IDs in public/track.js.
+const TRACK = readFileSync(join(root, 'public/track.js'), 'utf8');
 
 // Starting prices as published on /services.
 const PRICES = [
@@ -174,7 +176,7 @@ function salonPage(s) {
   };
 
   return `${head({ title, description, url, schema })}
-<body>${topbar()}
+<body data-salon="${s.slug}">${topbar()}
   <section class="hero">
     <img src="${HERO}" alt="Styling chairs and mirrors in a Hair Studio De Luxe salon" width="1400" height="782" fetchpriority="high" />
     <div class="hero-inner">
@@ -252,6 +254,7 @@ ${foot(s)}
     <a href="${wa}" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
     <a href="${maps}" rel="noopener" style="background:var(--bg);color:#fff">Directions</a>
   </div>
+<script>${TRACK}</script>
 </body>
 </html>
 `;
@@ -273,7 +276,7 @@ function hubPage() {
     ],
   };
   return `${head({ title, description, url, schema })}
-<body>${topbar('hub')}
+<body data-salon="hub">${topbar('hub')}
   <section class="hero" style="min-height:48vh">
     <img src="${HERO}" alt="Styling chairs and mirrors in a Hair Studio De Luxe salon" width="1400" height="782" fetchpriority="high" />
     <div class="hero-inner">
@@ -285,7 +288,7 @@ function hubPage() {
   <main>
     <section class="section">
       <div class="grid">
-        ${salons.map((s) => `<div class="card">
+        ${salons.map((s) => `<div class="card" data-salon="${s.slug}">
           <h2 style="font-size:1.5rem;margin-bottom:8px">${esc(s.town)}</h2>
           <p>${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postalCode}<br>
           <a href="tel:${s.phone}">${esc(s.phoneDisplay)}</a><br>
@@ -297,6 +300,7 @@ function hubPage() {
     </section>
   </main>
 ${foot()}
+<script>${TRACK}</script>
 </body>
 </html>
 `;
