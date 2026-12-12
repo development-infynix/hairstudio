@@ -1,0 +1,3 @@
+# Cloudflare redirects (vercel.json is ignored on this host).
+/falcon-mall   /perumpilavu/   301
+/falcon-mall/  /perumpilavu/   301
