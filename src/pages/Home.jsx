@@ -291,12 +291,12 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Card 3: Keratin & Botox */}
+            {/* Card 3: Keratin & Smoothening */}
             <div className="luxury-service-card" style={{backgroundImage: `url(${service3})`}}>
               <div className="luxury-card-overlay"></div>
               <div className="luxury-card-content">
                 <span className="cursive-text">Smooth</span>
-                <h3>Keratin & Botox</h3>
+                <h3>Keratin & Smoothening</h3>
                 <p>Advanced treatments for flawlessly silky, frizz-free hair.</p>
                 <div className="card-arrow">→</div>
               </div>
